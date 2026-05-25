@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 255, 255, 255;
+
+  --primary: 14, 165, 233;
+  --primary-dark: 2, 132, 199;
+  --secondary: 16, 185, 129;
+  --accent: 79, 70, 229;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 248, 250, 252;
+    --background-start-rgb: 15, 23, 42;
+    --background-end-rgb: 2, 6, 23;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+/* Custom Components using Tailwind v4 compatible @apply */
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.glass-dark {
+  @apply bg-slate-900/70 backdrop-blur-md border border-slate-700/30 shadow-xl;
+}
+
+.btn-primary {
+  @apply px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-sky-600/20 active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-white hover:bg-slate-50 text-slate-900 font-semibold rounded-xl transition-all duration-300 border border-slate-200 shadow-sm active:scale-95;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
